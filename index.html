@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Troll Gorilla</title>
+    <style>
+      body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background-color: rgb(99, 76, 121);
+        color: #fff;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
+      }
+
+      img {
+        max-width: 300px;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        transition: transform 0.3s ease;
+      }
+
+      img:hover {
+        transform: scale(1.05);
+      }
+
+      #hiddenImage {
+        display: none;
+        margin-top: 25px;
+        animation: zoomExplode 0.6s ease forwards;
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        background-color: #b96adb;
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      button:hover {
+        transform: scale(1.1) rotate(-2deg);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Animasi saat gorilla kedua muncul */
+      @keyframes zoomExplode {
+        0% {
+          transform: scale(0) rotate(0deg);
+          opacity: 0;
+        }
+        50% {
+          transform: scale(1.3) rotate(15deg);
+          opacity: 1;
+        }
+        70% {
+          transform: scale(0.9) rotate(-10deg);
+        }
+        100% {
+          transform: scale(1) rotate(0deg);
+        }
+      }
+
+      .explode {
+        animation: zoomExplode 0.8s ease forwards;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>HELLOWWWWW THEREEEE</h1>
+
+    <!-- Gambar pertama -->
+    <img
+      src="https://media.tenor.com/CtmO6Iu6EwAAAAAM/help-me.gif"
+      alt="Gorilla 1"
+    />
+
+    <!-- Tombol -->
+    <br />
+    <button onclick="showHidden()">Click for the secret</button>
+
+    <!-- Gambar kedua (tersembunyi) -->
+    <div id="hiddenImage">
+      <img
+        id="gorilla2"
+        src="https://media.tenor.com/znx_AntI870AAAAM/gorilla-middle-finger.gif"
+        alt="Gorilla 2"
+      />
+    </div>
+
+    <script>
+      function showHidden() {
+        let hidden = document.getElementById("hiddenImage");
+        let gorilla2 = document.getElementById("gorilla2");
+
+        hidden.style.display = "block";
+        gorilla2.classList.remove("explode"); // reset animasi
+        void gorilla2.offsetWidth; // trik restart animasi
+        gorilla2.classList.add("explode");
+      }
+    </script>
+  </body>
+</html>
